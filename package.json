@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/wardrobe.mjs --bundle --target=chrome95 --outfile=app/src/main/assets/bundle.js --minify --keep-names",
+    "test": "node tools/test-ai.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.25.12",
+    "lucide": "0.468.0",
+    "three": "0.174.0"
+  },
+  "devDependencies": {
+    "@fontsource/noto-serif-sc": "5.2.5"
+  }
+}

@@ -1,0 +1,33 @@
+apply plugin: 'com.android.application'
+android {
+    namespace 'cn.yijian.closet'
+    compileSdk 36
+    ndkVersion '28.2.13676358'
+    defaultConfig {
+        applicationId 'cn.yijian.closet'
+        minSdk 26
+        targetSdk 36
+        versionCode 7
+        versionName '0.2.5'
+        testInstrumentationRunner 'cn.yijian.closet.Checks'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes {
+        personal {
+            initWith release
+            debuggable false
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['release']
+        }
+    }
+    androidResources {
+        ignoreAssetsPattern '!.svn:!.git:!*.scc:.*:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~:garment.bin:fashion-license.txt:three-license.txt:style.css'
+    }
+}
+dependencies {
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+    implementation 'androidx.core:core:1.13.1'
+}
